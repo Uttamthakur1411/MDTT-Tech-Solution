@@ -247,7 +247,7 @@ export default function Modals({
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {legalModal === "privacy"
-                ? "Information submitted through the project and internship forms is processed by Resend and emailed to Uttam Thakur at uttamthakur1411@gmail.com so MDTT can respond to the enquiry or application. Please do not submit confidential or sensitive information."
+                ? "Information submitted through the project and internship forms is processed by Resend and emailed to Uttam Thakur at uttamsingh700178@gmail.com so MDTT can respond to the enquiry or application. Please do not submit confidential or sensitive information."
                 : "All content, product branding (MDTT and MDTT New), and software assets showcased on this website are the intellectual property of MDTT Tech Solutions."}
             </p>
           </div>

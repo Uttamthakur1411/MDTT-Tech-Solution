@@ -27,7 +27,7 @@ emails will not be sent. Keep the API key private.
 ## Email delivery for forms
 
 Project enquiries and internship applications are sent server-side through
-[Resend](https://resend.com/) to `uttamthakur1411@gmail.com`. The sender address
+[Resend](https://resend.com/) to `uttamsingh700178@gmail.com`. The sender address
 must belong to a domain verified in Resend.
 
 1. Copy `.env.example` to `.env.local`.

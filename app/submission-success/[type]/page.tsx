@@ -49,8 +49,8 @@ export default async function SubmissionSuccessPage({
           </h1>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-600">
             {isInternship
-              ? "Thank you for applying. Your details have been sent to Uttam Thakur at uttamthakur1411@gmail.com. The MDTT team can follow up using the email address you provided."
-              : "Thank you for sharing your project brief. Your details have been sent to Uttam Thakur at uttamthakur1411@gmail.com. The MDTT team can follow up using the email address you provided."}
+              ? "Thank you for applying. Your details have been sent to Uttam Thakur at uttamsingh700178@gmail.com. The MDTT team can follow up using the email address you provided."
+              : "Thank you for sharing your project brief. Your details have been sent to Uttam Thakur at uttamsingh700178@gmail.com. The MDTT team can follow up using the email address you provided."}
           </p>
           <Link
             href="/#home"
