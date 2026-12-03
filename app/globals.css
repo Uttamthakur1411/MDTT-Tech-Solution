@@ -1,0 +1,783 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+/* Premium navy surfaces with emerald actions and electric-blue accents. */
+:root {
+  color-scheme: dark;
+  --bg-page: #071426;
+  --bg-training: #091a2e;
+  --bg-subtle: #0b1b30;
+  --bg-soft-green: #0d252e;
+  --bg-deep-green: #08182b;
+  --bg-contact: #061326;
+  --bg-card: #10233a;
+  --brand-blue: #3b82f6;
+  --brand-blue-hover: #2563eb;
+  --brand-primary: #10b981;
+  --brand-primary-hover: #059669;
+  --brand-blue-soft: rgba(59, 130, 246, 0.14);
+  --brand-border: rgba(96, 165, 250, 0.3);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-page: #f5f8ff;
+  --bg-training: #f8faff;
+  --bg-subtle: #f0f3ed;
+  --bg-soft-green: #e9f0e4;
+  --bg-deep-green: #173c31;
+  --bg-contact: #142b57;
+  --bg-card: #ffffff;
+  --brand-blue: #2563eb;
+  --brand-blue-hover: #1d4ed8;
+  --brand-primary: #10a875;
+  --brand-primary-hover: #07875d;
+  --brand-blue-soft: #eff6ff;
+  --brand-border: #dbeafe;
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: #e8f0fb;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: #e8f0fb;
+    font-family: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #10b981;
+    color: #ffffff;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.72);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Reusable Utility Classes */
+@layer utilities {
+  .surface-paper {
+    background-color: var(--bg-page);
+  }
+
+  .surface-muted {
+    background-color: var(--bg-subtle);
+  }
+
+  .surface-green {
+    background-color: var(--bg-soft-green);
+  }
+
+  .surface-training {
+    background-color: var(--bg-training);
+    background-image:
+      radial-gradient(
+        at 92% 8%,
+        rgba(116, 154, 233, 0.14),
+        rgba(0, 0, 0, 0) 34%
+      ),
+      linear-gradient(
+        145deg,
+        #f1f5ff 0%,
+        #f8faff 52%,
+        #edf3ff 100%
+      );
+  }
+
+  .surface-deep {
+    background-color: var(--bg-deep-green);
+  }
+
+  .surface-contact {
+    background-color: var(--bg-contact);
+  }
+
+  .leadership-section {
+    padding-block: 72px;
+    background-color: var(--bg-subtle);
+  }
+
+  .leadership-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 32px;
+  }
+
+  .leadership-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 15px;
+    color: #69836f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .leadership-eyebrow::before {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #78ba4d;
+    box-shadow: 0 0 0 4px rgba(120, 186, 77, 0.12);
+    content: "";
+  }
+
+  .leadership-header h2 {
+    max-width: 580px;
+    margin: 0;
+  }
+
+  .leadership-aside {
+    max-width: 330px;
+    margin: 0 0 5px;
+    color: #727c74;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .leadership-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .leadership-card {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.68fr) minmax(0, 1.32fr);
+    align-content: start;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid #e2e8de;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgba(31, 60, 38, 0.07);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .leadership-portrait {
+    position: relative;
+    width: min(100%, 185px);
+    height: 231px;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 8px;
+    background: #2857a1;
+  }
+
+  .leadership-portrait::after {
+    position: absolute;
+    inset: 52% 0 0;
+    background: linear-gradient(transparent, rgba(10, 25, 50, 0.58));
+    content: "";
+    pointer-events: none;
+  }
+
+  .leadership-portrait img {
+    object-fit: cover;
+    object-position: center top;
+    transform-origin: center top;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .portrait-label {
+    position: absolute;
+    z-index: 1;
+    right: 9px;
+    bottom: 13px;
+    left: 9px;
+    color: #ffffff;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .leadership-content {
+    min-width: 0;
+    align-self: start;
+    padding: 0 4px;
+  }
+
+  .leadership-kicker {
+    margin: 0 0 12px;
+    color: #69836f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .leadership-content h3 {
+    margin: 0;
+    font-family: var(--font-manrope), "Manrope", sans-serif;
+    font-size: clamp(25px, 2.4vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .leadership-card:hover {
+      border-color: #cfddc6;
+      box-shadow: 0 24px 55px rgba(31, 60, 38, 0.12);
+    }
+
+    .leadership-card:hover .leadership-portrait img {
+      transform: scale(1.045);
+    }
+  }
+
+  .leadership-role {
+    display: inline-flex;
+    margin: 13px 0 0;
+    padding: 8px 11px;
+    border: 1px solid #e1e9d8;
+    border-radius: 4px;
+    background: #f5f8f1;
+    color: #486044;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+  }
+
+  .leadership-intro {
+    max-width: 550px;
+    margin: 21px 0 0;
+    color: #69756b;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .careerhub-form {
+    padding: 26px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17243b;
+  }
+
+  .careerhub-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    color: #5e6a60;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .careerhub-form-heading svg {
+    color: #729f57;
+  }
+
+  .careerhub-form label {
+    display: block;
+    margin: 13px 0 6px;
+    color: #17243b;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .careerhub-form input,
+  .careerhub-form select,
+  .careerhub-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #e4e8e1;
+    border-radius: 4px;
+    outline: none;
+    background: #fbfcfa;
+    color: #334037;
+    font: inherit;
+    font-size: 11px;
+  }
+
+  .careerhub-form input:focus,
+  .careerhub-form select:focus,
+  .careerhub-form textarea:focus {
+    border-color: #83b365;
+    box-shadow: 0 0 0 3px rgba(131, 179, 101, 0.14);
+  }
+
+  .careerhub-form input::placeholder,
+  .careerhub-form textarea::placeholder {
+    color: #a6ada5;
+  }
+
+  .careerhub-form select:invalid {
+    color: #a6ada5;
+  }
+
+  .careerhub-form textarea {
+    resize: vertical;
+  }
+
+  .careerhub-submit {
+    width: 100%;
+    min-height: 47px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+    padding: 0 20px;
+    margin-top: 17px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--brand-primary);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .careerhub-submit:hover {
+    transform: translateY(-2px);
+    background: var(--brand-primary-hover);
+  }
+
+  .careerhub-form-note {
+    margin: 12px 0 0;
+    color: #929a91;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    font-size: clamp(35px, 4vw, 49px);
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 1.16;
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #e2e8f0;
+  }
+
+  @media (max-width: 900px) {
+    .leadership-team-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .leadership-section {
+      padding-block: 48px;
+    }
+
+    .leadership-header {
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .leadership-aside {
+      margin-top: 13px;
+    }
+
+    .leadership-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 14px;
+    }
+
+    .leadership-portrait {
+      width: min(185px, calc(100% - 44px));
+      height: auto;
+      aspect-ratio: 4 / 5;
+      margin: 6px auto 0;
+    }
+
+    .leadership-content {
+      padding: 12px 8px 22px;
+    }
+
+    .careerhub-form {
+      padding: 21px 17px;
+    }
+  }
+
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.55);
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .glass-card:hover {
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(16, 185, 129, 0.17);
+    }
+
+    .btn-brand-blue:hover {
+      background-color: var(--brand-primary-hover);
+      box-shadow: 0 10px 24px -4px rgba(16, 185, 129, 0.38);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .glass-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .text-gradient {
+    color: #2563eb;
+  }
+
+  .btn-brand-blue {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.28);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-brand-blue:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .glass-card,
+    .btn-brand-blue,
+    .careerhub-submit,
+    .leadership-portrait img {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  }
+}
+
+:root[data-theme="dark"] body {
+  color: #e8f0fb;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #08182b;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #29415e;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .glass-card,
+:root[data-theme="dark"] .careerhub-form {
+  background-color: var(--bg-card);
+  color: #e8f0fb;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+:root[data-theme="dark"] .glass-card {
+  background-image: linear-gradient(145deg, rgba(19, 40, 65, 0.96), rgba(12, 29, 49, 0.96));
+  box-shadow: 0 18px 44px -28px rgba(0, 0, 0, 0.8);
+}
+
+:root[data-theme="dark"] .bg-slate-50,
+:root[data-theme="dark"] [class~="bg-slate-50/90"],
+:root[data-theme="dark"] [class~="bg-white/80"] {
+  background-color: rgba(14, 33, 55, 0.92);
+}
+
+:root[data-theme="dark"] .bg-slate-100 {
+  background-color: #142a43;
+}
+
+:root[data-theme="dark"] .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+:root[data-theme="dark"] .text-slate-900 {
+  color: #f1f6fd;
+}
+
+:root[data-theme="dark"] .text-slate-700 {
+  color: #d1deee;
+}
+
+:root[data-theme="dark"] .text-slate-600 {
+  color: #b1c1d5;
+}
+
+:root[data-theme="dark"] .text-slate-500 {
+  color: #91a5bf;
+}
+
+:root[data-theme="dark"] .text-slate-400 {
+  color: #7d91ab;
+}
+
+:root[data-theme="dark"] .text-emerald-600,
+:root[data-theme="dark"] .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .text-amber-700 {
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .border-slate-100,
+:root[data-theme="dark"] .border-slate-200,
+:root[data-theme="dark"] [class~="border-slate-200/80"],
+:root[data-theme="dark"] [class~="border-slate-200/90"] {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+:root[data-theme="dark"] .border-blue-100,
+:root[data-theme="dark"] .border-blue-200,
+:root[data-theme="dark"] [class~="border-blue-200/80"] {
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+:root[data-theme="dark"] [class~="hover:bg-blue-50"]:hover {
+  background-color: rgba(59, 130, 246, 0.18);
+}
+
+:root[data-theme="dark"] [class~="hover:bg-slate-100"]:hover {
+  background-color: #1a304a;
+}
+
+:root[data-theme="dark"] .surface-training {
+  background-image:
+    radial-gradient(at 92% 8%, rgba(59, 130, 246, 0.18), transparent 34%),
+    linear-gradient(145deg, #0b1c31 0%, #0d2038 52%, #09182b 100%);
+}
+
+:root[data-theme="dark"] .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .careerhub-form-heading,
+:root[data-theme="dark"] .careerhub-form-note,
+:root[data-theme="dark"] .leadership-aside,
+:root[data-theme="dark"] .leadership-intro {
+  color: #9fb0c4;
+}
+
+:root[data-theme="dark"] .careerhub-form label {
+  color: #dbe6f3;
+}
+
+:root[data-theme="dark"] .careerhub-form input,
+:root[data-theme="dark"] .careerhub-form select,
+:root[data-theme="dark"] .careerhub-form textarea {
+  border-color: #2b425f;
+  background: #091a2e;
+  color: #e8f0fb;
+}
+
+:root[data-theme="dark"] .careerhub-form input::placeholder,
+:root[data-theme="dark"] .careerhub-form textarea::placeholder {
+  color: #7d91ab;
+}
+
+:root[data-theme="dark"] .leadership-card {
+  border-color: #243a55;
+  background: #10233a;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .leadership-role {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+:root[data-theme="light"] body {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .glass-card {
+  background-image: none;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .btn-brand-blue {
+  box-shadow: 0 6px 18px -4px rgba(16, 168, 117, 0.32);
+}
+
+.hero-visual-shell {
+  position: relative;
+  isolation: isolate;
+  transform: perspective(1400px) rotateY(-2deg);
+  transform-style: preserve-3d;
+}
+
+.hero-visual-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 4%;
+  border-radius: 40%;
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.24), rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.22));
+  filter: blur(58px);
+  content: "";
+}
+
+.hero-float-chip {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  background: rgba(9, 26, 46, 0.88);
+  padding: 8px 12px;
+  color: #d9e7f8;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.hero-float-chip-top {
+  top: -14px;
+  right: 8%;
+}
+
+.hero-float-chip-bottom {
+  bottom: 8%;
+  left: -18px;
+}
+
+@media (max-width: 1023px) {
+  .hero-visual-shell {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-float-chip {
+    display: none;
+  }
+}
+
+.site-navbar {
+  --bg-page: #f5f8ff;
+  --brand-primary: #10a875;
+  --brand-primary-hover: #07875d;
+  background-color: rgba(245, 248, 255, 0.96);
+  color: #0f172a;
+}
+
+.site-navbar .navbar-mobile-menu {
+  background-color: rgba(245, 248, 255, 0.98);
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .text-slate-900 {
+  color: #0f172a;
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .text-slate-700 {
+  color: #334155;
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .text-slate-600 {
+  color: #475569;
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .text-slate-500 {
+  color: #64748b;
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .bg-slate-50 {
+  background-color: #f8fafc;
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-top-row .border-slate-200,
+:root[data-theme="dark"] .site-navbar .navbar-mobile-menu.border-slate-200 {
+  border-color: #e2e8f0;
+}
+
+:root[data-theme="dark"]
+  .site-navbar
+  .navbar-top-row
+  [class~="border-slate-200/80"] {
+  border-color: rgba(226, 232, 240, 0.8);
+}
+
+:root[data-theme="dark"] .site-navbar .navbar-mobile-menu .text-slate-700 {
+  color: #334155;
+}
+
+:root[data-theme="dark"]
+  .site-navbar
+  .navbar-mobile-menu
+  [class~="hover:bg-blue-50"]:hover {
+  background-color: #eff6ff;
+}
