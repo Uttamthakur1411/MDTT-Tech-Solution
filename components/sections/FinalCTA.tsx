@@ -4,7 +4,7 @@ import { ArrowUpRight, GraduationCap, MessageCircle } from "lucide-react";
 
 export default function FinalCTA() {
   return (
-    <section className="relative isolate overflow-hidden border-t border-white/10 py-14 sm:py-18 lg:py-24">
+    <section className="relative isolate overflow-hidden border-t border-white/10 py-10 sm:py-14 lg:py-16">
       <Image
         src="/images/company/network-cta.webp"
         alt=""

@@ -52,7 +52,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-12 sm:py-16 lg:py-20 relative border-t border-white/10 surface-contact bg-grid-pattern overflow-hidden"
+      className="py-9 sm:py-12 lg:py-16 relative border-t border-white/10 surface-contact bg-grid-pattern overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

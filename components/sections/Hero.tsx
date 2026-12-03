@@ -74,7 +74,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center py-12 sm:py-16 lg:py-20 mt-16 lg:mt-20 overflow-hidden surface-paper bg-grid-pattern"
+      className="relative flex items-center py-10 sm:py-12 lg:py-16 mt-16 lg:mt-20 overflow-hidden surface-paper bg-grid-pattern"
     >
       {/* Subtle Ambient Blue Glow */}
       <motion.div

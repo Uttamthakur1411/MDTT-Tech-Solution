@@ -12,7 +12,7 @@ export default function Careers({ onExploreClick }: CareersProps) {
   return (
     <section
       id="careers"
-      className="py-12 sm:py-16 lg:py-20 relative border-t border-slate-200 surface-paper"
+      className="py-9 sm:py-12 lg:py-16 relative border-t border-slate-200 surface-paper"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

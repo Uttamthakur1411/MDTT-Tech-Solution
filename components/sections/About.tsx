@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-12 sm:py-16 lg:py-20 border-t border-slate-200 surface-training"
+      className="py-9 sm:py-12 lg:py-16 border-t border-slate-200 surface-training"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

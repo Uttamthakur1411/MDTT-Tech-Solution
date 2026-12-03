@@ -6,7 +6,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="surface-paper border-t border-slate-200 py-12 sm:py-16 lg:py-20"
+      className="surface-paper border-t border-slate-200 py-9 sm:py-12 lg:py-16"
     >
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
         <div className="space-y-3 lg:col-span-2">

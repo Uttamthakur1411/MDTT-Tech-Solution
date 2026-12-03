@@ -31,7 +31,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 lg:py-20 relative border-t border-slate-200 bg-white"
+      className="py-9 sm:py-12 lg:py-16 relative border-t border-slate-200 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

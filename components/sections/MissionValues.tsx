@@ -46,7 +46,7 @@ export default function MissionValues() {
   return (
     <section
       id="mission"
-      className="surface-muted border-t border-slate-200 py-12 sm:py-16 lg:py-20"
+      className="surface-muted border-t border-slate-200 py-9 sm:py-12 lg:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 max-w-2xl space-y-3">

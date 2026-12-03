@@ -13,7 +13,7 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="py-12 sm:py-16 lg:py-20 relative border-t border-slate-200 surface-muted"
+      className="py-9 sm:py-12 lg:py-16 relative border-t border-slate-200 surface-muted"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}

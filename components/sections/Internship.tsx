@@ -64,7 +64,7 @@ export default function Internship({ onApplyClick }: InternshipProps) {
   return (
     <section
       id="internship"
-      className="py-12 sm:py-16 lg:py-20 relative border-t border-blue-100 surface-training"
+      className="py-9 sm:py-12 lg:py-16 relative border-t border-blue-100 surface-training"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}

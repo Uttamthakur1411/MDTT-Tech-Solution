@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { INTERNSHIP_DOMAINS } from "@/data/siteData";
 
-const RECIPIENT = "uttamsingh700178@gmail.com";
+const RECIPIENT = "uttamthakur1411@gmail.com";
 const RESEND_URL = "https://api.resend.com/emails";
 const MAX_REQUEST_BYTES = 16_384;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -278,7 +278,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "This form is temporarily unavailable because email delivery is not configured on the server. Please email Uttam Thakur directly at uttamsingh700178@gmail.com.",
+          "This form is temporarily unavailable because email delivery is not configured on the server. Please email Uttam Thakur directly at uttamthakur1411@gmail.com.",
       },
       { status: 503 },
     );
@@ -306,8 +306,8 @@ export async function POST(request: Request) {
       console.error(`Resend rejected an enquiry email (HTTP ${response.status}).`);
       const error =
         response.status === 401 || response.status === 403
-          ? "The email provider rejected its API key or sender configuration. Please contact Uttam Thakur directly at uttamsingh700178@gmail.com."
-          : "The email service could not accept this submission. Please try again later or email Uttam Thakur directly at uttamsingh700178@gmail.com.";
+          ? "The email provider rejected its API key or sender configuration. Please contact Uttam Thakur directly at uttamthakur1411@gmail.com."
+          : "The email service could not accept this submission. Please try again later or email Uttam Thakur directly at uttamthakur1411@gmail.com.";
       return NextResponse.json(
         { error },
         { status: 502 },
@@ -321,7 +321,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "We could not reach the email service. Please try again or email Uttam Thakur directly at uttamsingh700178@gmail.com.",
+          "We could not reach the email service. Please try again or email Uttam Thakur directly at uttamthakur1411@gmail.com.",
       },
       { status: 502 },
     );
