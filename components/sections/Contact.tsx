@@ -131,9 +131,8 @@ export default function Contact() {
                   className="mb-4 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs leading-relaxed text-amber-700"
                   role="note"
                 >
-                  Submitting sends this brief through Resend by email to Uttam
-                  Thakur at uttamthakur1411@gmail.com. Please do not include
-                  confidential or sensitive information.
+                  We use your details to respond to your project enquiry.
+                  Please do not include confidential or sensitive information.
                 </p>
 
                 <input

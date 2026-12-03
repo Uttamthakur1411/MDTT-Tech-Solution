@@ -278,7 +278,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Email delivery is not configured yet. Please email Uttam Thakur directly at uttamthakur1411@gmail.com.",
+          "This form is temporarily unavailable because email delivery is not configured on the server. Please email Uttam Thakur directly at uttamthakur1411@gmail.com.",
       },
       { status: 503 },
     );
@@ -304,11 +304,12 @@ export async function POST(request: Request) {
 
     if (!response.ok) {
       console.error(`Resend rejected an enquiry email (HTTP ${response.status}).`);
+      const error =
+        response.status === 401 || response.status === 403
+          ? "The email provider rejected its API key or sender configuration. Please contact Uttam Thakur directly at uttamthakur1411@gmail.com."
+          : "The email service could not accept this submission. Please try again later or email Uttam Thakur directly at uttamthakur1411@gmail.com.";
       return NextResponse.json(
-        {
-          error:
-            "The email service could not accept your submission. Please try again or email Uttam Thakur directly at uttamthakur1411@gmail.com.",
-        },
+        { error },
         { status: 502 },
       );
     }

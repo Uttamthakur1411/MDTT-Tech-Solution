@@ -13,6 +13,7 @@ import Logo from "@/components/ui/Logo";
 import { NAV_LINKS } from "@/data/siteData";
 
 type Theme = "dark" | "light";
+const THEME_STORAGE_KEY = "mdtt-theme-v2";
 
 function subscribeToTheme(onChange: () => void) {
   window.addEventListener("mdtt-theme-change", onChange);
@@ -24,7 +25,7 @@ function getThemeSnapshot(): Theme {
 }
 
 function getServerThemeSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 const SEARCH_ITEMS = [
@@ -99,8 +100,8 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("mdtt-theme");
-    const nextTheme = savedTheme === "light" ? "light" : "dark";
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const nextTheme = savedTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
     window.dispatchEvent(new Event("mdtt-theme-change"));
   }, []);
@@ -124,7 +125,7 @@ export default function Navbar() {
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("mdtt-theme", nextTheme);
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     window.dispatchEvent(new Event("mdtt-theme-change"));
   };
 

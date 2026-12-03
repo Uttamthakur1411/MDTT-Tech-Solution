@@ -55,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       className={`${dmSans.variable} ${manrope.variable}`}
     >
       <body className="font-sans antialiased text-slate-900">

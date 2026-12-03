@@ -94,9 +94,8 @@ export default function Modals({
               <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-xs leading-relaxed text-amber-700">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>
-                  Submitting sends your application through Resend by email to
-                  Uttam Thakur at uttamthakur1411@gmail.com. Please do not
-                  include sensitive information.
+                  We use your details to respond to your application. Please do
+                  not include confidential or sensitive information.
                 </p>
               </div>
 
@@ -184,8 +183,7 @@ export default function Modals({
                       className="text-xs leading-relaxed text-amber-700"
                       role="alert"
                     >
-                      We could not confirm your application. Please try again
-                      or email Uttam Thakur directly.
+                      {applicationNotice}
                     </p>
                   )}
               </form>
